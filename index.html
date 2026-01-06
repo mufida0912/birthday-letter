@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Neylaa</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+/* ===== GLOBAL ===== */
+body {
+  margin: 0;
+  font-family: 'Patrick Hand',cursive;
+  background: #3b3224;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* ===== PAPER BASE ===== */
+.paper {
+  width: 360px;
+  padding: 30px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+  border-radius: 6px;
+  position: relative;
+  animation: fade 0.8s ease;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ===== INTRO ===== */
+#intro 
+{
+  background: url('paper.jpg');
+  text-align: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+#intro img {
+  width: 130px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  
+}
+
+.intro-text {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+  background: rgba(255, 252, 252, 0.986);
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.intro-btn {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  padding: 12px;
+  border: none;
+  border-radius: 25px;
+  background: #86734f;
+  color: #fff;
+  cursor: pointer;
+  font-family: 'Patrick Hand', cursive;
+}
+
+.intro-btn:hover {
+  background: #473d2d;
+}
+
+/* ===== LETTER ===== */
+#letter {
+  display: none;
+  background: url('letter.png');
+  background-size: cover ;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+h1 {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 22px;
+  text-align: center;
+}
+
+.sticker {
+  font-size: 26px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.letter-paper {
+  position: relative;
+  padding: 20px;
+  margin-top: 10px;
+}
+
+.letter-paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.705);
+  border-radius: 6px;
+}
+
+#text {
+  position: relative;
+  white-space: pre-line;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.controls {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.controls button {
+  margin: 5px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 20px;
+  background: #745a43;
+  color: #fff;
+  cursor: pointer;
+  font-family: 'Patrick Hand', cursive;
+}
+
+/* ===== SCRAPBOOK DECOR ===== */
+.deco {
+  position: absolute;
+  width: 80px;
+  pointer-events: none;
+  z-index: 10;
+  background: transparent !important;
+  display: block;
+  filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.25));
+}
+
+/* posisi bebas kamu edit */
+.deco-top-right {
+  top: -25px;
+  right: -20px;
+  transform: rotate(8deg);
+}
+
+.deco-top-left {
+  top: -20px;
+  left: -20px;
+  transform: rotate(-10deg);
+}
+
+.deco-bottom-left {
+  bottom: -25px;
+  left: -20px;
+  transform: rotate(-10deg);
+}
+
+.deco-bottom-right {
+  bottom: -25px;
+  right: -20px;
+  transform: rotate(-6deg);
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== INTRO ===== -->
+<div class="paper" id="intro">
+
+  <!-- HIASAN INTRO -->
+  <img src="deco1.png" class="deco deco-top-left">
+  <img src="deco2.png" class="deco deco-top-right">
+  <img src="deco3.png" class="deco deco-bottom-left">
+
+  <img src="foto.jpeg" alt="foto kamu">
+
+  <div class="intro-text">
+    hallowww, it’s me ur cutee bestiessss..😋
+    cieeeeee....ultahhhh....wihirrr....uhukk(oky,back to topic)
+    it’s ur special day and i couldn't give u
+    something expensive or useful in daily life.
+    but i just can made u something like this..and i hope u like it..
+    enjoy reading😚💌
+  </div>
+
+  <button class="intro-btn" onclick="openLetter()">📩 buka surat</button>
+  <button class="intro-btn" onclick="toggleMusic()">🎵 nyalain musik</button>
+</div>
+
+<!-- ===== LETTER ===== -->
+<div class="paper" id="letter">
+
+  <!-- HIASAN SURAT -->
+  <img src="deco4.png" class="deco deco-top-right">
+  <img src="deco5.png" class="deco deco-bottom-right">
+  <img src="deco6.png" class="deco deco-bottom-left">
+
+  <h1>🔥 HAPPY 18th BIRTHDAY 🔥<br>NEYLAAAA 🥳🎂</h1>
+  <div class="sticker">🤍✨🌷</div>
+
+  <div class="letter-paper">
+    <div id="text"></div>
+  </div>
+
+  <div class="controls">
+    <button onclick="toggleMusic()">🎵 music</button>
+    <button onclick="goBack()">↩ kembali</button>
+  </div>
+</div>
+
+<!-- ===== MUSIC ===== -->
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const message = `
+ney 🤍
+happy birthday yaa.
+aku nulis ini sambil mikir… kita tuh udah lama banget ya. dari tk, 
+terus beneran deket pas mts kelas 7, sampe sekarang udah kelas 12. 
+waktunya panjang, dan aku bersyukur banget masih bisa kenal kamu sejauh ini.
+ney, kamu itu orangnya baik banget.
+kadang malah terlalu baik sampe kamu lupa jaga diri sendiri. greget bangett hmzz..
+aku tau kamu punya luka dari masa kecil, dan aku tau itu masih suka ke-trigger sampe sekarang.
+kalo kamu masih ngerasa sakit, insecure, ngerasa kurang and it doesn't mean that u weak,
+but itu karena kamu udah bertahan lama banget.
+aku pengen kamu tau satu hal ya...
+kamu tuh cukup. serius 🤍
+kamu cantik, ney. bukan cuma soal fisik walaupun iya, kamu tinggi,
+side profile kamu bagus, dan fashion taste kamu keren...
+tapi ada hal yang penting yaitu kamu cantik karena kamu kuat.
+aku liat perjuangan kamu. 
+kamu jualan ini itu, ngikutin tren, mandiri, kreatif,
+dan tetap jalan walaupun hidup kamu nggak selalu gampang dan ngga menyerah sama keadaan. 
+itu keren pake bangett, dan aku bangga sama kamuu.
+soal temen-temen kamu yang toxic… 
+aku tau rasanya diremehin, pendapat kamu nggak dianggap, seolah-olah kamu nggak ada.
+jadi waktu kamu milih menjauh, walaupun dibilang nggak solid, 
+aku mau kamu tau: kamu nggak salah. 
+milih diri sendiri itu bukan egois, itu berani.
+dan soal tinggi kamu… ney, itu bukan kekurangan.
+tinggi itu keren. dan feminin itu bukan soal tinggi atau pendek,
+tapi soal kamu pede sama diri kamu sendiri.
+dan aku yakin, pelan-pelan, kamu bakal sampe di titik itu.
+di ulang tahun kamu ini, aku nggak maksa kamu harus langsung bahagia.
+aku cuma pengen kamu lebih lembut sama diri sendiri, lebih sering milih kamu, dan pelan-pelan belajar sayang sama diri kamu sendiri.
+aku ada ya. always..umahku kan cedak wkwk 🤍
+makasih karena tanpa kamu sadar, kamu bikin aku pengen jadi versi diriku yang lebih secure.
+so ayo jadi pribadi yang lebih baik dan fokus sama pengembangan diri.
+happy birthday, neyla.
+kamu berharga. jangan lupa itu 🤍
+— dari aku
+`;
+
+let i = 0;
+const speed = 30;
+const textDiv = document.getElementById("text");
+
+/* TYPEWRITER */
+function typeText() {
+  if (i < message.length) {
+    textDiv.innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeText, speed);
+  }
+}
+
+/* MUSIC */
+const music = document.getElementById("music");
+let playing = false;
+music.volume = 0;
+
+function fadeInMusic() {
+  let vol = 0;
+  music.play();
+  playing = true;
+
+  const fade = setInterval(() => {
+    if (vol < 0.2) {
+      vol += 0.01;
+      music.volume = vol;
+    } else {
+      clearInterval(fade);
+    }
+  }, 100);
+}
+
+function toggleMusic() {
+  if (!playing) {
+    fadeInMusic();
+  } else {
+    music.pause();
+    playing = false;
+  }
+}
+
+function openLetter() {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("letter").style.display = "block";
+
+  if (!playing) fadeInMusic();
+  typeText();
+}
+
+function goBack() {
+  document.getElementById("letter").style.display = "none";
+  document.getElementById("intro").style.display = "block";
+
+  music.pause();
+  playing = false;
+  i = 0;
+  textDiv.innerHTML = "";
+}
+</script>
+
+</body>
+</html>
